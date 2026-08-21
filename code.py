@@ -26,6 +26,26 @@ class Solution:
                 minfr=v
         return minfr
 
+--------------------------------------------------------------------------------------
+# solution 2 
+
+class Solution:
+    def maxNumberOfBalloons(self, text: str) -> int:
+        d={}
+        e=['b','a','l','o','n']
+        for to in text:
+            if to not in d:
+                if to in e:
+                    d[to]=1
+            else:
+                if to in e:
+                    d[to]+=1
+        for i in e:
+            if i not in d:
+                d[i]=0           
+        return min(d['b'],d['a'],d['n'],d['l']//2,d['o']//2)
+
+
 
         
             
